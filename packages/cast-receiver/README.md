@@ -49,7 +49,3 @@ core and the player are peer dependencies.
 
 You can read the guide in the repository:
 [docs/guide](https://github.com/jboix/mattebox-receiver/blob/main/docs/guide/README.md).
-
-## License
-
-MIT

@@ -116,7 +116,3 @@ const playground = await startPlayground({
 console.log(playground.url);
 await playground.close();
 ```
-
-## License
-
-MIT
