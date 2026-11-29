@@ -30,7 +30,7 @@ The owner of the Cast developer account registers the page.
 An unpublished receiver works only on registered devices. You do not need to
 publish a demo.
 
-## The sender
+## Sender application id
 
 The application id is public. You set it on the cast button of the sender:
 
@@ -38,7 +38,7 @@ The application id is public. You set it on the cast button of the sender:
 <mbx-cast-button receiver="APPLICATION_ID"></mbx-cast-button>
 ```
 
-## Working without a device
+## Test without a device
 
 You can load a stream on the app's page without a sender. Add `?load=<url>`
 to the URL of the page. The library handles this load in the same way as a
@@ -65,7 +65,7 @@ You can test more with the playground. The playground runs the page with the
 real framework from Google. It simulates the platform of the device, and it
 gives you the controls of a sender.
 
-### The playground
+### The cast-playground package
 
 `@mattebox/cast-playground` opens a receiver page in a frame, next to the
 controls of a sender. The receiver page runs with the real framework. The

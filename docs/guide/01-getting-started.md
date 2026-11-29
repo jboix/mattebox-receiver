@@ -4,7 +4,7 @@ This chapter explains how you build a receiver page. It shows what you put
 on the page, which calls you make, and what the library does after you start
 it.
 
-## The page
+## The receiver page
 
 A receiver is a web page. Google loads it onto the device. On that page, you
 load Google's receiver framework as a script, you place a player, and you
@@ -34,7 +34,7 @@ Install the library and its peer dependencies:
 npm install @mattebox/cast-receiver @mattebox/player @mattebox/player-core mattebox
 ```
 
-## The calls
+## createReceiver and receiver.start
 
 You create the receiver, you create the player with the receiver's handlers,
 you add the player to the page, and you start the receiver.
@@ -79,7 +79,9 @@ with the library's:
 const receiver = createReceiver({ preset: full, connectors: [yourConnector] });
 ```
 
-[02 Loads](02-loads.md#the-programme) says which connector resolves a load.
+[02 Loads](02-loads.md#connectors-and-the-programme) says which connector resolves a load.
+
+### createReceiver options
 
 `createReceiver` takes these options:
 
@@ -94,7 +96,7 @@ const receiver = createReceiver({ preset: full, connectors: [yourConnector] });
 | `messages`   | Lists your custom namespaces. Each namespace has its own handler                                                                            |
 | `debug`      | Turns on the Cast debug logger and its overlay. The default is false                                                                        |
 
-## The preset
+## Engine preset and stages
 
 Use the `full` preset. It contains both protocols (HLS and DASH), MPEG-TS
 segments, the three EME stages and `thumbnails`.
@@ -127,7 +129,7 @@ createReceiver({ preset: full, stages: [cmcd()] });
 You can replace a preset stage. Pass a stage in `stages` with the same name
 as the preset's stage.
 
-## The receiver
+## The Receiver object
 
 `createReceiver` returns a receiver with these members:
 
@@ -147,9 +149,10 @@ You can work on a receiver page without a device. A desktop browser does not
 have the framework. There, `start` binds the element and starts no context,
 and `load` still loads media into the player.
 
-## What the page owns
+## Metadata and the idle screen
 
-The library creates no DOM. Your page decides how the receiver looks.
+The library creates no DOM. Your page renders the metadata and the idle
+screen.
 
 You can show the sender's metadata. Listen to the `load` event and set the
 title's attributes:
@@ -188,7 +191,7 @@ A television plays sound, so do not set `muted` on a device. A desktop
 browser only autoplays a muted video. If your page also runs on a desktop,
 write `muted` in the HTML and remove it when the user agent contains `CrKey`.
 
-## The debug logger
+## The Cast debug logger
 
 The Cast debug logger is a separate script. Load it after the framework's
 script. The library turns the logger on when `debug` is true and the script

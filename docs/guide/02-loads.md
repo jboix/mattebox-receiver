@@ -4,7 +4,7 @@ This chapter explains what happens when a sender sends a `LOAD` message. It
 shows the request that the library gives you, how `resolve` converts it for
 the player, and what the library sends back to the senders.
 
-## The request
+## The CastLoad request
 
 The library reads the sender's `LOAD` message and gives you a `CastLoad`:
 
@@ -22,9 +22,9 @@ interface CastLoad {
 }
 ```
 
-## resolve
+## The resolve option
 
-Every integrator needs the `resolve` option. It is a function that receives
+`resolve` is a function that receives
 the `CastLoad` and returns a `Load`, which is what the player loads. Your
 function can be asynchronous.
 
@@ -98,7 +98,7 @@ bridge reads these members, not `defaultResolve`:
 The library reads nothing else from `customData`. This library defines a
 shape for the `mattebox` key only.
 
-## The programme
+## Connectors and the programme
 
 The library loads the player one of three ways:
 
@@ -149,7 +149,7 @@ player.addEventListener("sourcechange", (event) => {
 - HLS interstitials need the engine's `interstitials` stage. Pass it in the
   receiver's `stages`.
 
-## Token refresh
+## License token refresh: emeCore
 
 A token can expire during a session. Pass the `eme-core` factory as
 `emeCore`, and a license server's 401 or 403 asks the senders for a new
@@ -171,7 +171,7 @@ const receiver = createReceiver({ preset: full, emeCore });
 - Without a reply in 10 seconds, the request goes again unchanged and fails.
 - The engine calls the hook from version 0.15. An older engine ignores it.
 
-## Tokens
+## Request tokens: requestHooks
 
 Your sender can send a token in `customData`. You read the token in your own
 `resolve` function and add it to the requests with a request hook.
@@ -200,7 +200,7 @@ const receiver = createReceiver({
 Each load gets new hooks. The engine and its handler stay the same between
 loads.
 
-## Routing
+## Handler selection
 
 The library does not read a preset name from the load, and it does not
 choose an engine for each load. One engine with the `full` preset plays HLS
@@ -212,7 +212,7 @@ sources go to the native handler, which is the last handler.
 A load without a `contentType` still reaches the engine. The engine's
 adapters read the manifest to detect its format.
 
-## DRM
+## DRM: Widevine only
 
 A Chromecast supports Widevine only. It cannot play FairPlay content. If
 your resolver chooses between several resources of the same content, it must
@@ -240,7 +240,7 @@ framework adds that element. The library shows or hides the track with its
 A native session has no audio tracks, because Chromium never shipped
 `AudioTrackList`.
 
-## Live
+## Live streams
 
 A load with a `streamType` of `LIVE` works the same way as any other load.
 The library ignores the sender's `currentTime`, and the stream starts at the
@@ -254,7 +254,7 @@ The status contains the seekable range. The library takes the range from the
 engine's availability window. When a sender seeks to the end of the range,
 the library calls `engine.live.seekToEdge()`.
 
-## The status
+## Media status
 
 The library does not store the status. It reads the values each time it
 sends the status:
@@ -263,7 +263,7 @@ sends the status:
 - It computes the player state from the video's `paused` and `ended` and from the player's `waiting`.
 - It reads the tracks from the engine, or from the video in a native session.
 
-## Errors
+## Error messages
 
 The player emits an `error` event for every error, fatal or not. The library
 sends each one to every sender as a Cast `ERROR` message. The `reason` of

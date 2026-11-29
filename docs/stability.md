@@ -17,13 +17,13 @@ rely on now, what version 1.0 promises, and what changes before it.
 
 You can rely on these, within the rules above:
 
-| Surface                                                        | Where                                               |
-| -------------------------------------------------------------- | --------------------------------------------------- |
-| The receiver calls and their options                           | [Chapter 01](guide/01-getting-started.md#the-calls) |
-| The load request: `resolve`, `customData.mattebox`, and tokens | [Chapter 02](guide/02-loads.md)                     |
-| The status the sender receives, and the error codes            | [Chapter 02](guide/02-loads.md#the-status)          |
-| The custom message namespace                                   | [Chapter 02](guide/02-loads.md#custom-messages)     |
-| The demo app's query flags                                     | [App documentation](../app/README.md#query-flags)   |
+| Surface                                                        | Where                                                                      |
+| -------------------------------------------------------------- | -------------------------------------------------------------------------- |
+| The receiver calls and their options                           | [Chapter 01](guide/01-getting-started.md#createreceiver-and-receiverstart) |
+| The load request: `resolve`, `customData.mattebox`, and tokens | [Chapter 02](guide/02-loads.md)                                            |
+| The status the sender receives, and the error codes            | [Chapter 02](guide/02-loads.md#media-status)                               |
+| The custom message namespace                                   | [Chapter 02](guide/02-loads.md#custom-messages)                            |
+| The demo app's query flags                                     | [App documentation](../app/README.md#query-flags)                          |
 
 These are not a promise:
 
