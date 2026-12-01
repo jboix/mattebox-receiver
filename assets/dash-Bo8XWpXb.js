@@ -1,0 +1,1 @@
+import{t as e}from"./define-DcQ9nHVY.js";import{f as t}from"./index-D9nFkOMQ.js";import{t as n}from"./dash-C-oMGOFS.js";var r=e(`dash`,()=>[...n(),...t()]);export{r as default};
