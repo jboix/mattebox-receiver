@@ -1,1 +1,0 @@
-import{h as e}from"./index-B8wN0zba.js";var t=e(`kernel`,()=>[]);export{t as default};

@@ -1,0 +1,1 @@
+import{h as e}from"./index-Bg_FG4so.js";var t=e(`kernel`,()=>[]);export{t as default};
