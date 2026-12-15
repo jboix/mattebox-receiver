@@ -6,7 +6,7 @@ Thank you for contributing. If you are an agent, you also follow
 
 ## Setup
 
-You need Node 24 or later (see `.nvmrc`) and npm. The repository uses npm
+You need Node 26.13 or later (see `.nvmrc`) and npm. The repository uses npm
 workspaces, and `package-lock.json` is the only lockfile.
 
 ```sh
