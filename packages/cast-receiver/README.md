@@ -47,5 +47,5 @@ receiver.start(player);
 The framework's script is never a dependency of the library. The engine, the
 core and the player are peer dependencies.
 
-You can read the guide in the repository:
-[docs/guide](https://github.com/jboix/mattebox-receiver/blob/main/docs/guide/README.md).
+You can read the guide on the site:
+[mattebox.ch/docs/cast-receiver](https://mattebox.ch/docs/cast-receiver/).

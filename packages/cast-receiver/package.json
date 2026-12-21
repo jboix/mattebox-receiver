@@ -8,7 +8,7 @@
     "url": "git+https://github.com/jboix/mattebox-receiver.git",
     "directory": "packages/cast-receiver"
   },
-  "homepage": "https://github.com/jboix/mattebox-receiver#readme",
+  "homepage": "https://mattebox.ch/docs/cast-receiver/",
   "bugs": {
     "url": "https://github.com/jboix/mattebox-receiver/issues"
   },

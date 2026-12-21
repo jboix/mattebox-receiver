@@ -88,6 +88,7 @@ The [guide](docs/guide/README.md) covers the rest, starting with
 ## Documentation
 
 - [Guide](docs/guide/README.md): the page, loads, deployment and registration.
+- [mattebox.ch](https://mattebox.ch/docs/cast-receiver/): the guide on the website, one version per release.
 - [Architecture](docs/architecture.md): the parts of the repository and how the status reaches the sender.
 - [Stability](docs/stability.md): what you can rely on before 1.0, and what 1.0 promises.
 - [App documentation](app/README.md): how to run the demo app, its files and its query parameters.
