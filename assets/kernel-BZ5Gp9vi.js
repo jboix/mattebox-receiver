@@ -1,1 +1,0 @@
-import{h as e}from"./index-WI0zIze-.js";var t=e(`kernel`,()=>[]);export{t as default};
