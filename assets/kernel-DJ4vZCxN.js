@@ -1,1 +1,0 @@
-import{h as e}from"./index-CG21WzIP.js";var t=e(`kernel`,()=>[]);export{t as default};
