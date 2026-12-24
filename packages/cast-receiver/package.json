@@ -49,8 +49,8 @@
     "release:ci": "semantic-release"
   },
   "peerDependencies": {
-    "@mattebox/player": ">=0.21.0",
-    "@mattebox/player-core": "^0.11.3",
+    "@mattebox/player": ">=0.21.1",
+    "@mattebox/player-core": "^0.11.4",
     "mattebox": "^0.21.6"
   }
 }
