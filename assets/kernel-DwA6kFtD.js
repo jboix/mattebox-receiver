@@ -1,1 +1,0 @@
-import{h as e}from"./index-D77mW_s3.js";var t=e(`kernel`,()=>[]);export{t as default};
