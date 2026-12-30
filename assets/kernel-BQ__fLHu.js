@@ -1,0 +1,1 @@
+import{h as e}from"./index-W0FSCigj.js";var t=e(`kernel`,()=>[]);export{t as default};
