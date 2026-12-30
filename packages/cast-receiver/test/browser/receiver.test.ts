@@ -351,12 +351,12 @@ describe('an engine session', () => {
 
     await fake.send('EDIT_TRACKS_INFO', { requestId: 2, activeTrackIds: [3, 4] });
     const engine = player.engine;
-    await expect.poll(() => engine?.tracks.active('audio')?.lang).toBe('fr');
-    await expect.poll(() => engine?.tracks.active('text')?.lang).toBe('de');
+    await expect.poll(() => engine?.tracks.audio.active?.lang).toBe('fr');
+    await expect.poll(() => engine?.tracks.text.active?.lang).toBe('de');
     await expect.poll(() => last().activeTrackIds).toEqual([3, 4]);
 
     await fake.send('EDIT_TRACKS_INFO', { requestId: 3, activeTrackIds: [3] });
-    await expect.poll(() => engine?.tracks.active('text') ?? null).toBeNull();
+    await expect.poll(() => engine?.tracks.text.active ?? null).toBeNull();
   });
 
   it("applies the memory profile's trace ring, and a config of the page's over it", async () => {

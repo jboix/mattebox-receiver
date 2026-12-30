@@ -80,18 +80,16 @@ export function readTracks(
   // A track the device cannot decode is not offered: a sender picking it
   // would get silence or an error.
   const tracks = ids.sync(
-    engine === null
-      ? null
-      : engine.tracks.available.filter((track) => engine.tracks.selectable(track.id)),
+    engine === null ? null : [...engine.tracks.audio.available, ...engine.tracks.text.available],
     textTracks(player.media),
   );
   const active: number[] = [];
-  const audio = engine?.tracks.active('audio') ?? null;
+  const audio = engine?.tracks.audio.active ?? null;
   if (audio !== null) {
     const id = ids.idOf({ origin: 'engine', contentType: 'audio', trackId: audio.id });
     if (id !== null) active.push(id);
   }
-  const text = engine?.tracks.active('text') ?? null;
+  const text = engine?.tracks.text.active ?? null;
   if (text !== null) {
     const id = ids.idOf({ origin: 'engine', contentType: 'text', trackId: text.id });
     if (id !== null) active.push(id);

@@ -96,8 +96,8 @@ export function editTracks(
     const target = ids.target(id);
     if (target === null) continue;
     if (target.origin === 'engine' && target.contentType === 'audio') {
-      if (engine?.tracks.active('audio')?.id !== target.trackId)
-        engine?.tracks.select(target.trackId);
+      const audio = engine?.tracks.audio;
+      if (audio?.active?.id !== target.trackId) audio?.select(target.trackId);
     } else {
       text = target;
     }
@@ -110,7 +110,7 @@ export function editTracks(
 function showText(player: ReceiverPlayer, text: TrackTarget): void {
   if (text.origin === 'engine') {
     // The engine shows its own track on the video and disables the others.
-    player.engine?.tracks.select(text.trackId);
+    player.engine?.tracks.text.select(text.trackId);
     return;
   }
   textOff(player, text);
@@ -121,8 +121,8 @@ function showText(player: ReceiverPlayer, text: TrackTarget): void {
 
 /** Turns every subtitle track off except `keep`: the engine's pipeline, and the video's own tracks. */
 function textOff(player: ReceiverPlayer, keep: TrackTarget | null): void {
-  const engine = player.engine;
-  if (engine !== null && engine.tracks.active('text') !== null) engine.tracks.deselect('text');
+  const subtitles = player.engine?.tracks.text;
+  if (subtitles !== undefined && subtitles.active !== null) subtitles.off();
   for (const track of Array.from(player.media.textTracks)) {
     if (track.kind !== 'subtitles' && track.kind !== 'captions') continue;
     if (keep !== null && matches(track, keep)) continue;
